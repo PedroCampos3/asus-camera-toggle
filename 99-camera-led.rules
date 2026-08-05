@@ -1,0 +1,3 @@
+ACTION=="add|change", SUBSYSTEM=="usb", ATTRS{idVendor}=="3277", ATTRS{idProduct}=="0010", RUN+="/bin/chmod 666 /sys/bus/usb/devices/%k/authorized"
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="asus::camera", RUN+="/bin/chmod 666 /sys/class/leds/%k/brightness"
+ACTION=="add|change", SUBSYSTEM=="drivers", KERNEL=="uvcvideo", RUN+="/bin/chmod 666 /sys/bus/usb/drivers/uvcvideo/bind /sys/bus/usb/drivers/uvcvideo/unbind"
